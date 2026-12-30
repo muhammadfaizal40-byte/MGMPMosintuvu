@@ -159,6 +159,7 @@
     .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px); background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 120; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     footer { text-align: center; padding: 20px 16px; font-size: 0.78rem; color: var(--text-muted); border-top: 1px solid var(--border); background: var(--surface); }
+    .footer-credit { margin-top: 4px; font-size: 0.74rem; font-weight: 600; color: var(--text-secondary); }
     button, a { -webkit-tap-highlight-color: transparent; }
     @media (max-width: 680px) {
       .hero { padding: 14px 14px 40px; }
@@ -285,7 +286,7 @@
     <div id="contentArea"><div class="state-card">Memuat data Google Drive...</div></div>
   </main>
 
-  <footer id="footerText">MOSINTUVU • MGMP Bahasa Inggris Rayon 1 Donggala • Google Drive & Apps Script</footer>
+  <footer>Developed by MGMP Mosintuvu Bahasa Inggris Rayon 1 Donggala</footer>
 
   <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
@@ -317,7 +318,7 @@
       appSubtitle: 'Pusat Informasi tentang MGMP Bahasa Inggris Mosintuvu Rayon 1 Donggala',
       orgName: 'MGMP Bahasa Inggris - Rayon 1 Donggala',
       logoUrl: 'https://drive.google.com/file/d/1e8i8Mtt7hbuHshp8DHdyaqPedY97TEnm/view?usp=sharing',
-      footerText: 'MOSINTUVU • MGMP Bahasa Inggris Rayon 1 Donggala • Google Drive & Apps Script',
+      footerText: 'Developed by MGMP Mosintuvu Bahasa Inggris Rayon 1 Donggala',
       initialFolderId: '',
       showDriveLink: true
     };
@@ -424,17 +425,14 @@
         const title = (data && data.portalTitle) || cfg.appTitle || 'MOSINTUVU';
         const subtitle = cfg.appSubtitle || 'Pusat Informasi tentang MGMP Bahasa Inggris Mosintuvu Rayon 1 Donggala';
         const org = (data && data.orgName) || cfg.orgName || 'MGMP Bahasa Inggris - Rayon 1 Donggala';
-        const footer = cfg.footerText || 'MOSINTUVU • MGMP Bahasa Inggris Rayon 1 Donggala • Google Drive & Apps Script';
         const logo = toImageUrl((data && data.logoUrl) || cfg.logoUrl);
 
         const titleEl = document.getElementById('portalTitle');
         const subEl = document.getElementById('portalSubtitle');
         const orgEl = document.getElementById('orgLabel');
-        const footerEl = document.getElementById('footerText');
         if (titleEl) titleEl.textContent = title;
         if (subEl) subEl.textContent = subtitle;
         if (orgEl) orgEl.textContent = org;
-        if (footerEl) footerEl.textContent = footer;
         if (el.heroLogo && logo) el.heroLogo.src = logo;
 
         const driveUrl = safeUrl(
