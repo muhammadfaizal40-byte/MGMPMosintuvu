@@ -39,14 +39,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { font-size: var(--font-scale); scroll-behavior: smooth; }
     body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
-    .hero { background: linear-gradient(135deg, #071333 0%, #0b2669 48%, #0047ab 100%); color: #fff; padding: 12px 18px 40px; position: relative; overflow: hidden; }
-    .container { max-width: 1280px; margin: 0 auto; width: 100%; position: relative; z-index: 1; }
-    .hero-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 8px 10px 8px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); margin-bottom: 24px; }
-    .topbar-brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
-    .topbar-mini-logo { width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 1.5px solid rgba(251,191,36,0.9); overflow: hidden; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .topbar-mini-logo img { width: 100%; height: 100%; object-fit: contain; transform: scale(1.14); display: block; }
-    .topbar-org { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: rgba(255,255,255,0.94); }
-    .hero-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .hero { background: linear-gradient(135deg, #071333 0%, #0b2669 48%, #0047ab 100%); color: #fff; padding: 18px 20px 58px; position: relative; overflow: hidden; }
     .container { max-width: 1280px; margin: 0 auto; width: 100%; position: relative; z-index: 1; }
     .hero-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
@@ -61,8 +53,9 @@
     .hero h1 { font-size: clamp(1.35rem, 3vw, 2.05rem); font-weight: 800; line-height: 1.02; overflow-wrap: anywhere; }
     .hero-org-sub { font-size: 0.78rem; font-weight: 700; color: #bfdbfe; margin-top: 2px; line-height: 1.25; overflow-wrap: anywhere; }
     .hero-desc { color: rgba(241,245,249,0.92); font-size: 0.84rem; line-height: 1.35; max-width: 600px; overflow-wrap: anywhere; }
-    .stats-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .stats-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
     .stat-pill { display: inline-flex; align-items: center; gap: 5px; background: rgba(7,19,51,0.48); border: 1px solid rgba(255,255,255,0.18); border-radius: 9px; padding: 4px 10px; font-size: 0.71rem; line-height: 1.2; }
+    .agenda-chip { display: inline-flex; align-items: center; gap: 6px; background: rgba(245,180,0,0.18); border: 1px solid rgba(251,191,36,0.55); color: #fde047; border-radius: 9px; padding: 4px 10px; font-size: 0.71rem; font-weight: 700; text-decoration: none; cursor: pointer; }
     .hero-ticker { margin-top: 9px; overflow: hidden; border-radius: 999px; background: rgba(7, 19, 51, 0.52); border: 1px solid rgba(255, 255, 255, 0.2); padding: 4px 10px; display: flex; align-items: center; gap: 8px; }
     .hero-ticker-badge { flex-shrink: 0; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; background: linear-gradient(135deg, #f5b400 0%, #fbbf24 100%); color: #071333; padding: 2px 8px; border-radius: 999px; }
     .hero-ticker-viewport { position: relative; overflow: hidden; flex: 1; min-width: 0; }
@@ -105,91 +98,47 @@
     .folder-icon-wrap.tone-gold { background: rgba(245, 180, 0, 0.14); color: #b45309; border-color: rgba(245, 180, 0, 0.36); }
     .folder-icon-wrap.tone-emerald { background: rgba(16, 185, 129, 0.14); color: #047857; border-color: rgba(16, 185, 129, 0.32); }
     .folder-icon-wrap.tone-indigo { background: rgba(79, 70, 229, 0.13); color: #4338ca; border-color: rgba(79, 70, 229, 0.32); }
+    .folder-icon-wrap.tone-rose { background: rgba(244, 63, 94, 0.13); color: #be123c; border-color: rgba(244, 63, 94, 0.32); }
+    .folder-icon-wrap.tone-cyan { background: rgba(6, 182, 212, 0.13); color: #0e7490; border-color: rgba(6, 182, 212, 0.32); }
     html[data-theme="dark"] .folder-icon-wrap.tone-gold { color: #fbbf24; }
     html[data-theme="dark"] .folder-icon-wrap.tone-emerald { color: #34d399; }
     html[data-theme="dark"] .folder-icon-wrap.tone-indigo { color: #a5b4fc; }
+    html[data-theme="dark"] .folder-icon-wrap.tone-rose { color: #fb7185; }
+    html[data-theme="dark"] .folder-icon-wrap.tone-cyan { color: #22d3ee; }
     .folder-meta { min-width: 0; flex: 1; }
     .folder-name { font-weight: 700; font-size: 0.9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .folder-count { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
     .files-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
     .files-list { display: flex; flex-direction: column; gap: 10px; }
     .file-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      position: relative;
-      overflow: hidden;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; display: flex; flex-direction: column; gap: 10px; position: relative; overflow: hidden;
       transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .file-card::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 4px;
-      background: var(--primary);
-      opacity: 0.72;
-    }
+    .file-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--primary); opacity: 0.72; }
     .file-card[data-cat="pdf"]::before { background: #ef4444; }
     .file-card[data-cat="doc"]::before { background: #2563eb; }
     .file-card[data-cat="sheet"]::before { background: #10b981; }
     .file-card[data-cat="slide"]::before { background: #f59e0b; }
     .file-card[data-cat="archive"]::before { background: #8b5cf6; }
-    .file-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--primary-border);
-      box-shadow: var(--shadow-sm);
-    }
+    .file-card:hover { transform: translateY(-2px); border-color: var(--primary-border); box-shadow: var(--shadow-sm); }
     .file-card-body { min-width: 0; flex: 1; }
-    .files-list .file-card {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 13px 16px;
-    }
-    .files-list .file-card-body {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+    .files-list .file-card { flex-direction: row; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 16px; }
+    .files-list .file-card-body { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .files-list .file-title { margin-top: 0; }
-    .files-list .file-actions {
-      margin-top: 0;
-      padding-top: 0;
-      border-top: none;
-      flex-shrink: 0;
-    }
+    .files-list .file-actions { margin-top: 0; padding-top: 0; border-top: none; flex-shrink: 0; }
     .file-title { font-weight: 700; margin-top: 6px; word-break: break-word; }
     .file-meta { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
     .file-ext {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 0.7rem;
-      font-weight: 800;
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid var(--primary-border);
-      flex-shrink: 0;
+      display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px;
+      font-size: 0.7rem; font-weight: 800; background: var(--primary-soft); color: var(--primary);
+      border: 1px solid var(--primary-border); flex-shrink: 0;
     }
     .file-card[data-cat="pdf"] .file-ext { background: rgba(239, 68, 68, 0.12); color: #dc2626; border-color: rgba(239, 68, 68, 0.28); }
     .file-card[data-cat="doc"] .file-ext { background: rgba(37, 99, 235, 0.12); color: #1d4ed8; border-color: rgba(37, 99, 235, 0.28); }
     .file-card[data-cat="sheet"] .file-ext { background: rgba(16, 185, 129, 0.12); color: #047857; border-color: rgba(16, 185, 129, 0.28); }
     .file-card[data-cat="slide"] .file-ext { background: rgba(245, 158, 11, 0.14); color: #b45309; border-color: rgba(245, 158, 11, 0.32); }
     .file-card[data-cat="archive"] .file-ext { background: rgba(139, 92, 246, 0.12); color: #6d28d9; border-color: rgba(139, 92, 246, 0.28); }
-    html[data-theme="dark"] .file-card[data-cat="pdf"] .file-ext { color: #f87171; }
-    html[data-theme="dark"] .file-card[data-cat="doc"] .file-ext { color: #60a5fa; }
-    html[data-theme="dark"] .file-card[data-cat="sheet"] .file-ext { color: #34d399; }
-    html[data-theme="dark"] .file-card[data-cat="slide"] .file-ext { color: #fbbf24; }
-    html[data-theme="dark"] .file-card[data-cat="archive"] .file-ext { color: #c4b5fd; }
     .file-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); flex-wrap: wrap; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 8px 12px; border-radius: 9px; font-size: 0.78rem; font-weight: 600; text-decoration: none; border: 1px solid transparent; cursor: pointer; font-family: inherit; }
     .btn-primary { background: var(--primary); color: #fff; flex: 1; }
@@ -204,67 +153,55 @@
     .modal-body iframe { width: 100%; height: 100%; min-height: 62vh; border: none; display: block; }
     .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px); background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 120; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-    .audio-bar {
-      position: fixed;
-      right: 16px;
-      bottom: 16px;
-      z-index: 95;
-      display: none;
-      align-items: center;
-      gap: 10px;
-      max-width: min(460px, calc(100vw - 32px));
-      padding: 10px 14px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-lg);
-    }
-    .audio-bar.open { display: flex; }
-    .audio-play-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: none;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.78rem;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .audio-meta { min-width: 0; flex: 1; }
-    .audio-title { font-size: 0.78rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .audio-sub { font-size: 0.68rem; color: var(--text-muted); }
-    .audio-close-btn {
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 4px 9px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
     footer { text-align: center; padding: 20px 16px; font-size: 0.78rem; color: var(--text-muted); border-top: 1px solid var(--border); background: var(--surface); }
+    button, a { -webkit-tap-highlight-color: transparent; }
     @media (max-width: 680px) {
-      .hero { padding: 10px 12px 34px; }
-      main.container { margin-top: -18px; padding: 0 14px 48px; }
-      .hero-header-row { flex-direction: column; align-items: flex-start; gap: 10px; }
-      .hero-actions { justify-content: flex-start; gap: 6px; margin-bottom: 0; }
-      .hero-btn { min-height: 32px; padding: 4px 10px; font-size: 0.72rem; }
-      .hero-identity { gap: 10px; margin-bottom: 8px; }
-      .hero-logo-emblem { width: 64px; height: 64px; border-width: 2px; }
-      .hero-desc { font-size: 0.8rem; }
-      .hero-ticker { padding: 4px 8px; gap: 6px; }
-      .hero-ticker-badge { font-size: 0.62rem; padding: 2px 7px; }
-      .hero-ticker-track { font-size: 0.7rem; }
-      .toolbar-card { padding: 12px; }
+      .hero { padding: 14px 14px 40px; }
+      main.container { margin-top: -22px; padding: 0 12px 48px; }
+      .hero-header-row { flex-direction: column; align-items: stretch; gap: 12px; }
+      .hero-identity { gap: 11px; margin-bottom: 0; align-items: center; }
+      .hero-logo-emblem { width: 58px; height: 58px; border-width: 2px; }
+      .hero h1 { font-size: 1.4rem; }
+      .hero-org-sub { font-size: 0.75rem; }
+      .hero-actions { width: 100%; justify-content: flex-start; gap: 6px; margin-bottom: 0; }
+      .hero-btn { min-height: 36px; padding: 6px 12px; font-size: 0.74rem; flex: 0 1 auto; }
+      .hero-btn.btn-sync-accent { margin-left: auto; }
+      .hero-desc { font-size: 0.8rem; margin-top: 4px; }
+      .stats-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+      .stat-pill { justify-content: center; padding: 6px 8px; font-size: 0.72rem; text-align: center; }
+      .stat-pill:nth-child(3) { grid-column: 1 / -1; }
+      .agenda-chip { grid-column: 1 / -1; justify-content: center; padding: 7px 10px; font-size: 0.74rem; text-align: center; }
+      .hero-ticker { margin-top: 10px; padding: 5px 10px; }
+      .hero-ticker-track { font-size: 0.72rem; }
+      .toolbar-card { padding: 12px; border-radius: 14px; margin-bottom: 16px; }
+      .toolbar-top { gap: 8px; }
+      .search-box { min-width: 100%; flex: 1 1 100%; }
+      .search-box input, .sort-select { font-size: 16px; min-height: 44px; }
+      .sort-select { flex: 1 1 auto; min-width: 0; }
+      .view-toggle { flex-shrink: 0; }
+      .view-btn { min-height: 44px; padding: 8px 12px; }
+      .filter-chips { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; gap: 6px; }
+      .filter-chips::-webkit-scrollbar { display: none; }
+      .chip { flex-shrink: 0; min-height: 36px; padding: 6px 14px; font-size: 0.78rem; }
+      .nav-bar { gap: 6px; margin-bottom: 12px; }
+      .breadcrumb { font-size: 0.82rem; }
+      .folders-grid { grid-template-columns: 1fr; gap: 10px; }
+      .folder-card { padding: 13px 14px; }
+      .folder-icon-wrap { width: 38px; height: 38px; border-radius: 10px; }
+      .files-grid { grid-template-columns: 1fr; gap: 12px; }
+      .file-card { padding: 14px; }
+      .file-actions { gap: 6px; }
+      .file-actions .btn { min-height: 40px; padding: 8px 10px; font-size: 0.8rem; }
       .files-list .file-card { flex-direction: column; align-items: stretch; gap: 10px; }
       .files-list .file-card-body { flex-direction: column; align-items: flex-start; gap: 4px; }
       .files-list .file-actions { width: 100%; padding-top: 8px; border-top: 1px solid var(--border); }
-      .modal-card { max-height: 92vh; }
-      .modal-head { flex-wrap: wrap; padding: 12px 14px; }
-      .modal-body iframe { min-height: 56vh; }
+      .modal-backdrop { padding: 8px; }
+      .modal-card { max-height: 92vh; border-radius: 12px; }
+      .modal-head { flex-wrap: wrap; padding: 12px 14px; gap: 8px; }
+      .modal-head > div:first-child { width: 100%; font-size: 0.9rem; }
+      .modal-head > div:last-child { width: 100%; justify-content: flex-end; }
+      .modal-body iframe { min-height: 68vh; }
+      .toast { width: calc(100% - 32px); max-width: 340px; text-align: center; bottom: 16px; }
     }
   </style>
 </head>
@@ -281,7 +218,6 @@
         </div>
         <div class="hero-actions" style="margin-bottom:0;">
           <a id="driveLinkBtn" class="hero-btn" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">Folder Drive</a>
-          <button class="hero-btn" id="audioToggleBtn" type="button">Putar Lagu</button>
           <button class="hero-btn" id="fontToggle" type="button">A-</button>
           <button class="hero-btn" id="themeToggle" type="button">Tema</button>
           <button class="hero-btn btn-sync-accent" id="btnSync" type="button">Perbarui</button>
@@ -294,6 +230,7 @@
             <div class="stat-pill">Folder: <strong id="statFolders">-</strong></div>
             <div class="stat-pill">Total Dokumen: <strong id="statFiles">-</strong></div>
             <div class="stat-pill">Sinkron: <strong id="statSync">Memuat...</strong></div>
+            <a id="agendaChip" class="agenda-chip" href="https://docs.google.com/document/d/15UEB0yAi0MZ4Pe4they9K4BDUMIg8vNeC0ROPGAzxmY/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer">Agenda 2027: Proker 2027</a>
           </div>
           <div class="hero-ticker" role="region" aria-label="Informasi Pengurus MGMP">
             <span class="hero-ticker-badge">MGMP</span>
@@ -361,31 +298,17 @@
 
   <div class="toast" id="toast"></div>
 
-  <div class="audio-bar" id="audioBar" role="region" aria-label="Pemutar Lagu">
-    <button type="button" class="audio-play-btn" id="audioPlayBtn" aria-label="Putar atau jeda">Play</button>
-    <div class="audio-meta">
-      <div class="audio-title" id="audioTitle">Belum ada lagu</div>
-      <div class="audio-sub" id="audioStatus">Siap diputar</div>
-    </div>
-    <button type="button" class="audio-close-btn" id="audioCloseBtn">Tutup</button>
-    <div id="ytPlayerWrap" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;"></div>
-    <audio id="portalAudio" preload="none"></audio>
-  </div>
-
   <!-- __PORTAL_CONFIG_SLOT__ -->
   <script>
     window.__PORTAL_CONFIG__ = window.__PORTAL_CONFIG__ || {
       rootFolderId: '1BlGacA5H-aneqweTTcXW3z8Bz8Asz7w6',
+      prokerDocId: '15UEB0yAi0MZ4Pe4they9K4BDUMIg8vNeC0ROPGAzxmY',
+      prokerDocUrl: 'https://docs.google.com/document/d/15UEB0yAi0MZ4Pe4they9K4BDUMIg8vNeC0ROPGAzxmY/edit?usp=drivesdk',
       apiUrl: 'https://script.google.com/a/macros/guru.smp.belajar.id/s/AKfycbyRimn4JWK37pqBNhG6NqmO-Qviq0fGWIDSnSbfrulog-B2u5LKzshRSr3NXs5xLM9kQA/exec',
-      audioUrl: 'https://www.youtube.com/watch?v=Fp7RNyd9HT4&list=RDFp7RNyd9HT4&start_radio=1',
-      audioTitle: 'Lagu MGMP MOSINTUVU',
       appTitle: 'MOSINTUVU',
       appSubtitle: 'Pusat Informasi tentang MGMP Bahasa Inggris Mosintuvu Rayon 1 Donggala',
-      orgName: 'MGMP Bahasa Inggris • Rayon 1 Donggala',
-      appTagline: '',
+      orgName: 'MGMP Bahasa Inggris - Rayon 1 Donggala',
       logoUrl: 'https://drive.google.com/file/d/1e8i8Mtt7hbuHshp8DHdyaqPedY97TEnm/view?usp=sharing',
-      bannerUrl: '',
-      bannerCaption: 'Seminar Pendidikan • Penguatan Kompetensi & Profesionalisme Guru',
       footerText: 'MOSINTUVU • MGMP Bahasa Inggris Rayon 1 Donggala • Google Drive & Apps Script',
       initialFolderId: '',
       showDriveLink: true
@@ -394,14 +317,8 @@
     (function () {
       const cfg = window.__PORTAL_CONFIG__ || {};
       const state = {
-        root: null,
-        folderMap: {},
-        fileMap: {},
-        currentFolderId: null,
-        search: '',
-        filter: 'all',
-        sort: 'newest',
-        view: 'grid'
+        root: null, folderMap: {}, fileMap: {}, currentFolderId: null,
+        search: '', filter: 'all', sort: 'newest', view: 'grid'
       };
 
       const el = {
@@ -411,6 +328,7 @@
         statFolders: document.getElementById('statFolders'),
         statFiles: document.getElementById('statFiles'),
         statSync: document.getElementById('statSync'),
+        agendaChip: document.getElementById('agendaChip'),
         driveBtn: document.getElementById('driveLinkBtn'),
         search: document.getElementById('searchInput'),
         sort: document.getElementById('sortSelect'),
@@ -419,14 +337,6 @@
         btnSync: document.getElementById('btnSync'),
         themeToggle: document.getElementById('themeToggle'),
         fontToggle: document.getElementById('fontToggle'),
-        audioToggleBtn: document.getElementById('audioToggleBtn'),
-        audioBar: document.getElementById('audioBar'),
-        audioPlayBtn: document.getElementById('audioPlayBtn'),
-        audioTitle: document.getElementById('audioTitle'),
-        audioStatus: document.getElementById('audioStatus'),
-        audioCloseBtn: document.getElementById('audioCloseBtn'),
-        ytPlayerWrap: document.getElementById('ytPlayerWrap'),
-        portalAudio: document.getElementById('portalAudio'),
         heroLogo: document.getElementById('heroLogoImg'),
         modal: document.getElementById('previewModal'),
         modalTitle: document.getElementById('modalTitle'),
@@ -436,169 +346,112 @@
         toast: document.getElementById('toast')
       };
 
-      function esc(s) {
-        return String(s || '')
-          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      function esc(v) {
+        return String(v == null ? '' : v)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
       }
-
-      function safeUrl(raw) {
-        const s = String(raw || '').trim();
+      function safeUrl(u) {
+        const s = String(u || '').trim();
         return /^https?:\/\//i.test(s) ? s : '';
       }
-
-      function extractDriveId(raw) {
-        const s = String(raw || '').trim();
-        if (!s) return '';
-        const m1 = s.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-        if (m1 && m1[1]) return m1[1];
-        const m2 = s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-        if (m2 && m2[1]) return m2[1];
-        return /^[a-zA-Z0-9_-]{20,}$/.test(s) ? s : '';
-      }
-
       function toImageUrl(raw, width) {
-        const id = extractDriveId(raw);
-        if (id) return 'https://lh3.googleusercontent.com/d/' + id + '=w' + (width || 512);
-        return safeUrl(raw);
-      }
-
-      // Mengekstrak ID video YouTube jika URL berasal dari YouTube
-      function extractYouTubeId(raw) {
         const s = String(raw || '').trim();
         if (!s) return '';
-        const m1 = s.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-        return (m1 && m1[1]) ? m1[1] : '';
+        const m = s.match(/\/d\/([a-zA-Z0-9_-]+)/) || s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+        if (m && m[1]) return 'https://lh3.googleusercontent.com/d/' + m[1] + '=w' + (width || 512);
+        return safeUrl(s);
       }
 
       function showToast(msg) {
-        el.toast.textContent = msg;
+        if (!el.toast) return;
+        el.toast.textContent = String(msg || '');
         el.toast.classList.add('show');
         clearTimeout(showToast._t);
-        showToast._t = setTimeout(function () { el.toast.classList.remove('show'); }, 2200);
+        showToast._t = setTimeout(function () { el.toast.classList.remove('show'); }, 2600);
       }
-
       function copyText(text) {
         if (!text) return;
+        const fallbackCopy = function () {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast(ok ? 'Tautan disalin' : 'Gagal menyalin tautan');
+          } catch (e) {
+            showToast('Gagal menyalin tautan');
+          }
+        };
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(function () { showToast('Tautan disalin'); }).catch(fallbackCopy);
         } else {
           fallbackCopy();
         }
-        function fallbackCopy() {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand('copy'); showToast('Tautan disalin'); } catch (e) {}
-          document.body.removeChild(ta);
-        }
       }
-
-      function applyBranding(data) {
-        const logoSrc = toImageUrl((data && (data.logoUrl || data.autoLogoUrl)) || cfg.logoUrl, 512)
-          || 'https://lh3.googleusercontent.com/d/1e8i8Mtt7hbuHshp8DHdyaqPedY97TEnm=w512';
-        el.heroLogo.src = logoSrc;
+      function applyBranding(res) {
+        const title = (res && res.portalTitle) || cfg.appTitle || 'MOSINTUVU';
+        const org = (res && res.orgName) || cfg.orgName || 'MGMP Bahasa Inggris - Rayon 1 Donggala';
+        const logo = toImageUrl((res && res.logoUrl) || cfg.logoUrl, 512);
+        const titleEl = document.getElementById('portalTitle');
+        const orgEl = document.getElementById('orgLabel');
+        const subEl = document.getElementById('portalSubtitle');
+        const footEl = document.getElementById('footerText');
+        if (titleEl) titleEl.textContent = title;
+        if (orgEl) orgEl.textContent = org;
+        if (subEl && cfg.appSubtitle) subEl.textContent = cfg.appSubtitle;
+        if (footEl && cfg.footerText) footEl.textContent = cfg.footerText;
+        if (el.heroLogo && logo) el.heroLogo.src = logo;
+        document.title = title + ' — Portal Administrasi MGMP Bahasa Inggris';
       }
-
       function indexTree(node, trail) {
-        const next = trail.concat([{ id: node.id, name: node.name }]);
-        state.folderMap[node.id] = { node: node, trail: next };
+        if (!node) return;
+        const nextTrail = trail.concat([{ id: node.id, name: node.name }]);
+        state.folderMap[node.id] = { node: node, trail: nextTrail };
         (node.files || []).forEach(function (f) { state.fileMap[f.id] = f; });
-        (node.folders || []).forEach(function (sub) { indexTree(sub, next); });
+        (node.folders || []).forEach(function (sub) { indexTree(sub, nextTrail); });
       }
-
       function collectFiles(node, out) {
+        if (!node) return out;
         (node.files || []).forEach(function (f) { out.push(f); });
         (node.folders || []).forEach(function (sub) { collectFiles(sub, out); });
         return out;
       }
-
-      function resolveAudioTrack() {
-        const directUrl = safeUrl(cfg.audioUrl);
-        if (directUrl) {
-          const ytId = extractYouTubeId(directUrl);
-          if (ytId) {
-            return { type: 'youtube', ytId: ytId, title: cfg.audioTitle || 'Lagu MGMP MOSINTUVU', src: directUrl };
-          }
-          return { type: 'audio', title: cfg.audioTitle || 'Lagu Portal', src: directUrl };
-        }
-        if (!state.root) return null;
-        const all = collectFiles(state.root, []);
-        const track = all.find(function (f) {
-          const m = String(f.mime || '').toLowerCase();
-          const n = String(f.name || '').toLowerCase();
-          return m.indexOf('audio/') === 0 || /\.(mp3|wav|ogg|m4a|aac)(\?|$)/i.test(n);
-        });
-        if (!track) return null;
-        const id = extractDriveId(track.openUrl || track.downloadUrl || track.id);
-        const src = id ? ('https://docs.google.com/uc?export=download&id=' + id) : safeUrl(track.downloadUrl || track.openUrl);
-        return src ? { type: 'audio', title: track.name, src: src } : null;
-      }
-
-      function syncAudioButton() {
-        const track = resolveAudioTrack();
-        if (!track) {
-          el.audioToggleBtn.style.display = 'inline-flex';
-          el.audioTitle.textContent = 'Lagu MGMP MOSINTUVU';
-          return;
-        }
-        el.audioToggleBtn.style.display = 'inline-flex';
-        el.audioTitle.textContent = track.title;
-        if (track.type === 'audio' && el.portalAudio.src !== track.src) {
-          el.portalAudio.src = track.src;
+      function syncAgendaFromDrive() {
+        if (!el.agendaChip) return;
+        const docUrl = safeUrl(cfg.prokerDocUrl) || (cfg.prokerDocId ? ('https://docs.google.com/document/d/' + encodeURIComponent(cfg.prokerDocId) + '/edit?usp=drivesdk') : '');
+        if (docUrl) el.agendaChip.href = docUrl;
+        const all = state.root ? collectFiles(state.root, []) : [];
+        const proker = all.find(function (f) { return /proker\s*2027/i.test(f.name || ''); });
+        if (proker && proker.description) {
+          const line = String(proker.description).split(/\r?\n/).map(function (s) { return s.trim(); }).find(Boolean);
+          if (line) el.agendaChip.textContent = 'Agenda 2027: ' + line.slice(0, 56);
         }
       }
 
-      let ytPlaying = false;
-
-      function setYouTubeFrame(ytId, autoplay) {
-        const qs = '?autoplay=' + (autoplay ? '1' : '0') + '&rel=0&enablejsapi=1';
-        el.ytPlayerWrap.style.cssText = 'position:fixed;right:16px;bottom:76px;width:280px;height:158px;opacity:1;pointer-events:auto;border-radius:12px;overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid var(--border-strong);z-index:96;background:#000;';
-        el.ytPlayerWrap.innerHTML = '<iframe id="ytAudioFrame" style="width:100%;height:100%;border:0;display:block;" src="https://www.youtube.com/embed/' + encodeURIComponent(ytId) + qs + '" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
-      }
-
-      function togglePlayAudio() {
-        const track = resolveAudioTrack();
-        if (!track) {
-          showToast('Tidak ada file audio ditemukan');
-          return;
+      function getFolderSvgBadge(folderName, idx) {
+        const n = String(folderName || '').toLowerCase();
+        const tones = ['tone-emerald', 'tone-gold', 'tone-indigo', 'tone-rose', 'tone-cyan', ''];
+        const fallbackTone = tones[(idx || 0) % tones.length];
+        if (/hadir|absen|kehadiran|peserta|anggota/.test(n)) {
+          return { tone: 'tone-emerald', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>' };
         }
-        el.audioBar.classList.add('open');
-        el.audioTitle.textContent = track.title;
-
-        if (track.type === 'youtube') {
-          if (!ytPlaying) {
-            setYouTubeFrame(track.ytId, true);
-            ytPlaying = true;
-            el.audioPlayBtn.textContent = 'Pause';
-            el.audioStatus.textContent = 'Sedang diputar (YouTube)';
-          } else {
-            el.ytPlayerWrap.innerHTML = '';
-            el.ytPlayerWrap.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;';
-            ytPlaying = false;
-            el.audioPlayBtn.textContent = 'Play';
-            el.audioStatus.textContent = 'Dijeda';
-          }
-          return;
+        if (/modul|ajar|materi|kurikulum|bahan|buku/.test(n)) {
+          return { tone: 'tone-indigo', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' };
         }
-
-        if (el.portalAudio.src !== track.src) {
-          el.portalAudio.src = track.src;
+        if (/undangan|surat|sk|berita|rapat|agenda|program|rk/.test(n)) {
+          return { tone: 'tone-gold', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>' };
         }
-        if (el.portalAudio.paused) {
-          el.portalAudio.play().then(function () {
-            el.audioPlayBtn.textContent = 'Pause';
-            el.audioStatus.textContent = 'Sedang diputar';
-          }).catch(function () {
-            el.audioStatus.textContent = 'Gagal memutar (cek izin file)';
-            showToast('Audio tidak dapat diputar otomatis');
-          });
-        } else {
-          el.portalAudio.pause();
-          el.audioPlayBtn.textContent = 'Play';
-          el.audioStatus.textContent = 'Dijeda';
+        if (/foto|dokumentasi|galeri|seminar|gambar|video|sertifikat/.test(n)) {
+          return { tone: 'tone-rose', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg>' };
         }
+        return { tone: fallbackTone, svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>' };
       }
 
       function sortFiles(list) {
@@ -610,51 +463,11 @@
         return arr;
       }
 
-      // Memilih logo SVG & warna bingkai yang sesuai dengan kategori/nama folder
-      function getFolderSvgBadge(folderName) {
-        const n = String(folderName || '').toLowerCase();
-        if (/hadir|absen|kehadiran|peserta|anggota/.test(n)) {
-          return {
-            tone: 'tone-emerald',
-            svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>'
-          };
-        }
-        if (/modul|ajar|materi|kurikulum|bahan|buku/.test(n)) {
-          return {
-            tone: 'tone-indigo',
-            svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>'
-          };
-        }
-        if (/undangan|surat|sk|berita|rapat|agenda|program|rk/.test(n)) {
-          return {
-            tone: 'tone-gold',
-            svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>'
-          };
-        }
-        if (/foto|dokumentasi|galeri|seminar|gambar|video|sertifikat/.test(n)) {
-          return {
-            tone: 'tone-gold',
-            svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg>'
-          };
-        }
-        if (/202[0-9]|arsip|laporan|rekap|nilai|soal|evaluasi/.test(n)) {
-          return {
-            tone: 'tone-emerald',
-            svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>'
-          };
-        }
-        return {
-          tone: '',
-          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>'
-        };
-      }
-
       function renderFileCard(f) {
         const dl = safeUrl(f.downloadUrl || f.openUrl);
         const open = safeUrl(f.openUrl || f.downloadUrl);
         const preview = safeUrl(f.previewUrl);
-        const cat = esc(f.category || 'other');
-        return '<article class="file-card" data-cat="' + cat + '">' +
+        return '<article class="file-card" data-cat="' + esc(f.category || 'other') + '">' +
           '<div class="file-card-body"><span class="file-ext">' + esc(f.extLabel || 'FILE') + '</span>' +
           '<div><div class="file-title">' + esc(f.name) + '</div>' +
           '<div class="file-meta">' + esc(f.sizeText) + ' • ' + esc(f.updatedText) + '</div></div></div>' +
@@ -669,7 +482,6 @@
         if (!state.root) return;
         const entry = state.folderMap[state.currentFolderId] || state.folderMap[state.root.id];
         const node = entry.node;
-
         el.breadcrumb.innerHTML = entry.trail.map(function (t, i) {
           const lbl = i === 0 ? 'Beranda' : t.name;
           return (i ? ' / ' : '') + (i === entry.trail.length - 1
@@ -693,8 +505,8 @@
         } else {
           el.meta.textContent = (node.folders || []).length + ' folder, ' + (node.files || []).length + ' file';
           if (node.folders && node.folders.length) {
-            html += '<h2 class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Folder / Kategori</h2><div class="folders-grid">' + node.folders.map(function (sub) {
-              const badge = getFolderSvgBadge(sub.name);
+            html += '<h2 class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Folder / Kategori</h2><div class="folders-grid">' + node.folders.map(function (sub, idx) {
+              const badge = getFolderSvgBadge(sub.name, idx);
               return '<button type="button" class="folder-card" data-folder="' + esc(sub.id) + '">' +
                 '<span class="folder-icon-wrap ' + badge.tone + '">' + badge.svg + '</span>' +
                 '<div class="folder-meta"><div class="folder-name">' + esc(sub.name) + '</div>' +
@@ -704,21 +516,13 @@
           if (node.files && node.files.length) {
             html += '<h2 class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Daftar Dokumen</h2><div class="' + viewClass + '">' + sortFiles(node.files).map(renderFileCard).join('') + '</div>';
           }
-
-          // Di menu Beranda (root), tampilkan juga file yang baru diupload dari seluruh subfolder
           if (node.id === state.root.id) {
-            const allFiles = collectFiles(state.root, []);
-            const recentFiles = allFiles
-              .slice()
-              .sort(function (a, b) { return (b.updatedMs || 0) - (a.updatedMs || 0); })
-              .slice(0, 6);
-
+            const recentFiles = collectFiles(state.root, []).sort(function (a, b) { return (b.updatedMs || 0) - (a.updatedMs || 0); }).slice(0, 6);
             if (recentFiles.length) {
               html += '<h2 class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Baru Diupload</h2><div class="' + viewClass + '">' + recentFiles.map(renderFileCard).join('') + '</div>';
             }
           }
         }
-
         el.content.innerHTML = html || '<div class="state-card">Tidak ada folder atau dokumen yang cocok.</div>';
       }
 
@@ -740,77 +544,61 @@
           el.driveBtn.href = safeUrl(res.rootDriveUrl);
           el.driveBtn.style.display = 'inline-flex';
         }
-        syncAudioButton();
+        syncAgendaFromDrive();
         render();
       }
 
       function load(refresh) {
         el.content.innerHTML = '<div class="state-card">Memuat data Google Drive...</div>';
+        let settled = false;
+        const timer = setTimeout(function () {
+          if (settled) return;
+          settled = true;
+          handleData({ ok: false, error: 'Waktu habis saat memuat data dari Google Drive. Periksa izin folder Drive & Deploy Apps Script.' });
+        }, 20000);
+        const done = function (res) {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          handleData(res);
+        };
         if (typeof google !== 'undefined' && google.script && google.script.run) {
           google.script.run
-            .withSuccessHandler(handleData)
-            .withFailureHandler(function (err) {
-              handleData({ ok: false, error: (err && err.message) || String(err) });
-            })
+            .withSuccessHandler(done)
+            .withFailureHandler(function (err) { done({ ok: false, error: (err && err.message) || String(err) }); })
             .getPortalData(Boolean(refresh));
           return;
         }
-
         const apiUrl = safeUrl(cfg.apiUrl);
-        if (!apiUrl) {
-          el.content.innerHTML = '<div class="state-card error">URL Web App Apps Script belum dikonfigurasi.</div>';
-          return;
-        }
+        if (!apiUrl) { done({ ok: false, error: 'URL Web App Apps Script belum dikonfigurasi.' }); return; }
         const sep = apiUrl.indexOf('?') > -1 ? '&' : '?';
         fetch(apiUrl + sep + 'format=json' + (refresh ? '&refresh=1' : ''))
           .then(function (r) { return r.text(); })
           .then(function (txt) {
-            if (/^\s*</.test(txt)) {
-              throw new Error('Respons berupa halaman login HTML (cek izin akses Web App atau gunakan akun Gmail publik).');
-            }
+            if (/^\s*</.test(txt)) throw new Error('Respons berupa halaman login HTML (cek izin akses Web App).');
             return JSON.parse(txt);
           })
-          .then(handleData)
-          .catch(function (err) {
-            handleData({ ok: false, error: (err && err.message) || 'Gagal terhubung ke API.' });
-          });
+          .then(done)
+          .catch(function (err) { done({ ok: false, error: (err && err.message) || 'Gagal terhubung ke API.' }); });
       }
 
       el.btnSync.addEventListener('click', function () { load(true); });
-      el.audioToggleBtn.addEventListener('click', togglePlayAudio);
-      el.audioPlayBtn.addEventListener('click', togglePlayAudio);
-      el.audioCloseBtn.addEventListener('click', function () {
-        el.portalAudio.pause();
-        el.ytPlayerWrap.innerHTML = '';
-        el.ytPlayerWrap.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;';
-        ytPlaying = false;
-        el.audioPlayBtn.textContent = 'Play';
-        el.audioStatus.textContent = 'Dijeda';
-        el.audioBar.classList.remove('open');
-      });
-      el.portalAudio.addEventListener('ended', function () {
-        el.audioPlayBtn.textContent = 'Play';
-        el.audioStatus.textContent = 'Selesai';
-      });
       el.search.addEventListener('input', function () { state.search = el.search.value; render(); });
       el.sort.addEventListener('change', function () { state.sort = el.sort.value; render(); });
       el.viewToggle.addEventListener('click', function (e) {
-        const b = e.target.closest('.view-btn');
-        if (!b) return;
+        const b = e.target.closest('.view-btn'); if (!b) return;
         state.view = b.getAttribute('data-view');
         el.viewToggle.querySelectorAll('.view-btn').forEach(function (x) { x.classList.toggle('active', x === b); });
         render();
       });
       el.chips.addEventListener('click', function (e) {
-        const c = e.target.closest('.chip');
-        if (!c) return;
+        const c = e.target.closest('.chip'); if (!c) return;
         state.filter = c.getAttribute('data-filter');
         el.chips.querySelectorAll('.chip').forEach(function (x) { x.classList.toggle('active', x === c); });
         render();
       });
       el.breadcrumb.addEventListener('click', function (e) {
-        const b = e.target.closest('[data-folder]');
-        if (b) { state.currentFolderId = b.getAttribute('data-folder'); render(); }
+        const b = e.target.closest('[data-folder]'); if (b) { state.currentFolderId = b.getAttribute('data-folder'); render(); }
       });
       el.content.addEventListener('click', function (e) {
         const folderBtn = e.target.closest('[data-folder]');
@@ -819,21 +607,15 @@
         if (copyBtn) { copyText(copyBtn.getAttribute('data-copy')); return; }
         const previewBtn = e.target.closest('[data-preview]');
         if (previewBtn) {
-          const file = state.fileMap[previewBtn.getAttribute('data-preview')];
-          if (!file) return;
+          const file = state.fileMap[previewBtn.getAttribute('data-preview')]; if (!file) return;
           el.modalTitle.textContent = file.name;
           el.modalOpen.href = safeUrl(file.openUrl || file.downloadUrl);
           el.modalFrame.src = safeUrl(file.previewUrl || file.openUrl);
           el.modal.classList.add('open');
         }
       });
-      el.modalClose.addEventListener('click', function () {
-        el.modal.classList.remove('open');
-        el.modalFrame.src = '';
-      });
-      el.modal.addEventListener('click', function (e) {
-        if (e.target === el.modal) { el.modal.classList.remove('open'); el.modalFrame.src = ''; }
-      });
+      el.modalClose.addEventListener('click', function () { el.modal.classList.remove('open'); el.modalFrame.src = ''; });
+      el.modal.addEventListener('click', function (e) { if (e.target === el.modal) { el.modal.classList.remove('open'); el.modalFrame.src = ''; } });
       el.themeToggle.addEventListener('click', function () {
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
         document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
@@ -844,7 +626,7 @@
       });
 
       applyBranding(null);
-      syncAudioButton();
+      syncAgendaFromDrive();
       load(false);
     })();
   </script>
