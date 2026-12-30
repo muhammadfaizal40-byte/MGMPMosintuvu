@@ -145,12 +145,17 @@
     .btn-secondary { background: var(--surface-soft); border-color: var(--border); color: var(--text); }
     .state-card { background: var(--surface); border: 1px dashed var(--border-strong); border-radius: var(--radius); padding: 40px 20px; text-align: center; color: var(--text-muted); }
     .state-card.error { border-style: solid; border-color: var(--danger-border); background: var(--danger-bg); color: var(--danger-text); }
+    body.modal-open { overflow: hidden; }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 90; }
     .modal-backdrop.open { display: flex; }
-    .modal-card { width: 100%; max-width: 920px; max-height: 88vh; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-lg); display: flex; flex-direction: column; overflow: hidden; }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--border); }
-    .modal-body { flex: 1; min-height: 360px; background: var(--surface-soft); }
-    .modal-body iframe { width: 100%; height: 100%; min-height: 62vh; border: none; display: block; }
+    .modal-card { width: 100%; max-width: 960px; height: 88vh; max-height: 88vh; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-lg); display: flex; flex-direction: column; overflow: hidden; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+    .modal-title { font-weight: 700; font-size: 0.92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
+    .modal-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .modal-body { flex: 1; min-height: 0; background: var(--surface-soft); position: relative; display: flex; flex-direction: column; }
+    .modal-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: var(--text-muted); pointer-events: none; z-index: 1; }
+    .modal-loading.hidden { display: none; }
+    .modal-body iframe { flex: 1; width: 100%; height: 100%; min-height: 0; border: none; display: block; position: relative; z-index: 2; background: transparent; }
     .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px); background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 120; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     footer { text-align: center; padding: 20px 16px; font-size: 0.78rem; color: var(--text-muted); border-top: 1px solid var(--border); background: var(--surface); }
@@ -195,12 +200,13 @@
       .files-list .file-card { flex-direction: column; align-items: stretch; gap: 10px; }
       .files-list .file-card-body { flex-direction: column; align-items: flex-start; gap: 4px; }
       .files-list .file-actions { width: 100%; padding-top: 8px; border-top: 1px solid var(--border); }
-      .modal-backdrop { padding: 8px; }
-      .modal-card { max-height: 92vh; border-radius: 12px; }
-      .modal-head { flex-wrap: wrap; padding: 12px 14px; gap: 8px; }
-      .modal-head > div:first-child { width: 100%; font-size: 0.9rem; }
-      .modal-head > div:last-child { width: 100%; justify-content: flex-end; }
-      .modal-body iframe { min-height: 68vh; }
+      .modal-backdrop { padding: 0; align-items: stretch; }
+      .modal-card { max-width: 100%; width: 100%; height: 100vh; height: 100dvh; max-height: 100vh; max-height: 100dvh; border-radius: 0; border: none; }
+      .modal-head { flex-direction: column; align-items: stretch; padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px; gap: 8px; }
+      .modal-title { font-size: 0.88rem; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.3; }
+      .modal-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; }
+      .modal-actions .btn { min-height: 40px; padding: 8px 10px; font-size: 0.78rem; white-space: nowrap; }
+      .modal-body { padding-bottom: env(safe-area-inset-bottom, 0px); }
       .toast { width: calc(100% - 32px); max-width: 340px; text-align: center; bottom: 16px; }
     }
   </style>
@@ -284,14 +290,16 @@
   <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
       <div class="modal-head">
-        <div style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" id="modalTitle">Pratinjau Dokumen</div>
-        <div style="display:flex;gap:8px;flex-shrink:0;">
-          <a class="btn btn-secondary" id="modalOpenExternal" href="#" target="_blank" rel="noopener noreferrer">Buka Tab Baru</a>
+        <div class="modal-title" id="modalTitle">Pratinjau Dokumen</div>
+        <div class="modal-actions">
+          <a class="btn btn-primary" id="modalDownload" href="#" target="_blank" rel="noopener noreferrer">Download</a>
+          <a class="btn btn-secondary" id="modalOpenExternal" href="#" target="_blank" rel="noopener noreferrer">Tab Baru</a>
           <button class="btn btn-secondary" id="modalClose" type="button">Tutup</button>
         </div>
       </div>
       <div class="modal-body">
-        <iframe id="modalFrame" title="Pratinjau Dokumen"></iframe>
+        <div class="modal-loading" id="modalLoading">Memuat pratinjau dokumen...</div>
+        <iframe id="modalFrame" title="Pratinjau Dokumen" allow="autoplay"></iframe>
       </div>
     </div>
   </div>
@@ -341,281 +349,464 @@
         modal: document.getElementById('previewModal'),
         modalTitle: document.getElementById('modalTitle'),
         modalFrame: document.getElementById('modalFrame'),
+        modalLoading: document.getElementById('modalLoading'),
+        modalDownload: document.getElementById('modalDownload'),
         modalOpen: document.getElementById('modalOpenExternal'),
         modalClose: document.getElementById('modalClose'),
         toast: document.getElementById('toast')
       };
 
-      function esc(v) {
-        return String(v == null ? '' : v)
+      function esc(str) {
+        return String(str == null ? '' : str)
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
-      function safeUrl(u) {
-        const s = String(u || '').trim();
+
+      function safeUrl(url) {
+        const s = String(url || '').trim();
         return /^https?:\/\//i.test(s) ? s : '';
       }
-      function toImageUrl(raw, width) {
+
+      function toImageUrl(raw) {
         const s = String(raw || '').trim();
         if (!s) return '';
-        const m = s.match(/\/d\/([a-zA-Z0-9_-]+)/) || s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-        if (m && m[1]) return 'https://lh3.googleusercontent.com/d/' + m[1] + '=w' + (width || 512);
+        const m = s.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+        if (m && m[1]) return 'https://lh3.googleusercontent.com/d/' + m[1] + '=w512';
         return safeUrl(s);
       }
 
+      let toastTimer = null;
       function showToast(msg) {
         if (!el.toast) return;
         el.toast.textContent = String(msg || '');
         el.toast.classList.add('show');
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(function () { el.toast.classList.remove('show'); }, 2600);
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.toast.classList.remove('show');
+        }, 2400);
       }
+
       function copyText(text) {
-        if (!text) return;
-        const fallbackCopy = function () {
-          try {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            const ok = document.execCommand('copy');
-            document.body.removeChild(ta);
-            showToast(ok ? 'Tautan disalin' : 'Gagal menyalin tautan');
-          } catch (e) {
-            showToast('Gagal menyalin tautan');
-          }
-        };
+        const val = String(text || '');
+        if (!val) return;
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () { showToast('Tautan disalin'); }).catch(fallbackCopy);
+          navigator.clipboard.writeText(val).then(function () {
+            showToast('Tautan disalin');
+          }).catch(function () {
+            fallbackCopy(val);
+          });
         } else {
-          fallbackCopy();
+          fallbackCopy(val);
         }
       }
-      function applyBranding(res) {
-        const title = (res && res.portalTitle) || cfg.appTitle || 'MOSINTUVU';
-        const org = (res && res.orgName) || cfg.orgName || 'MGMP Bahasa Inggris - Rayon 1 Donggala';
-        const logo = toImageUrl((res && res.logoUrl) || cfg.logoUrl, 512);
+
+      function fallbackCopy(val) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = val;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Tautan disalin');
+        } catch (err) {
+          showToast('Gagal menyalin tautan');
+        }
+      }
+
+      function applyBranding(data) {
+        const title = (data && data.portalTitle) || cfg.appTitle || 'MOSINTUVU';
+        const subtitle = cfg.appSubtitle || 'Pusat Informasi tentang MGMP Bahasa Inggris Mosintuvu Rayon 1 Donggala';
+        const org = (data && data.orgName) || cfg.orgName || 'MGMP Bahasa Inggris - Rayon 1 Donggala';
+        const footer = cfg.footerText || 'MOSINTUVU • MGMP Bahasa Inggris Rayon 1 Donggala • Google Drive & Apps Script';
+        const logo = toImageUrl((data && data.logoUrl) || cfg.logoUrl);
+
         const titleEl = document.getElementById('portalTitle');
-        const orgEl = document.getElementById('orgLabel');
         const subEl = document.getElementById('portalSubtitle');
-        const footEl = document.getElementById('footerText');
+        const orgEl = document.getElementById('orgLabel');
+        const footerEl = document.getElementById('footerText');
         if (titleEl) titleEl.textContent = title;
+        if (subEl) subEl.textContent = subtitle;
         if (orgEl) orgEl.textContent = org;
-        if (subEl && cfg.appSubtitle) subEl.textContent = cfg.appSubtitle;
-        if (footEl && cfg.footerText) footEl.textContent = cfg.footerText;
+        if (footerEl) footerEl.textContent = footer;
         if (el.heroLogo && logo) el.heroLogo.src = logo;
-        document.title = title + ' — Portal Administrasi MGMP Bahasa Inggris';
+
+        const driveUrl = safeUrl(
+          (data && data.rootDriveUrl) ||
+          (cfg.showDriveLink && cfg.rootFolderId ? ('https://drive.google.com/drive/folders/' + cfg.rootFolderId) : '')
+        );
+        if (el.driveBtn) {
+          if (driveUrl) {
+            el.driveBtn.href = driveUrl;
+            el.driveBtn.style.display = 'inline-flex';
+          } else {
+            el.driveBtn.style.display = 'none';
+          }
+        }
       }
-      function indexTree(node, trail) {
+
+      function syncAgendaFromDrive() {
+        if (!el.agendaChip) return;
+        const files = Object.values(state.fileMap);
+        let prokerFile = null;
+        for (let i = 0; i < files.length; i++) {
+          const f = files[i];
+          if ((cfg.prokerDocId && f.id === cfg.prokerDocId) || /proker.*2027|2027.*proker|program\s*kerja.*2027/i.test(f.name || '')) {
+            prokerFile = f;
+            break;
+          }
+        }
+        if (prokerFile) {
+          const descLine = String(prokerFile.description || '')
+            .split(/\r?\n/)
+            .map(function (s) { return s.trim(); })
+            .filter(Boolean)[0] || '';
+          el.agendaChip.textContent = descLine ? ('Agenda 2027: ' + descLine) : ('Agenda 2027: ' + prokerFile.name);
+          el.agendaChip.href = safeUrl(prokerFile.openUrl || prokerFile.previewUrl || cfg.prokerDocUrl) || '#';
+        } else if (cfg.prokerDocUrl) {
+          el.agendaChip.href = safeUrl(cfg.prokerDocUrl) || '#';
+          el.agendaChip.textContent = 'Agenda 2027: Proker 2027';
+        }
+      }
+
+      function indexTree(node, parentId) {
         if (!node) return;
-        const nextTrail = trail.concat([{ id: node.id, name: node.name }]);
-        state.folderMap[node.id] = { node: node, trail: nextTrail };
-        (node.files || []).forEach(function (f) { state.fileMap[f.id] = f; });
-        (node.folders || []).forEach(function (sub) { indexTree(sub, nextTrail); });
+        node.parentId = parentId || null;
+        state.folderMap[node.id] = node;
+        (node.files || []).forEach(function (f) {
+          state.fileMap[f.id] = f;
+        });
+        (node.folders || []).forEach(function (child) {
+          indexTree(child, node.id);
+        });
       }
+
       function collectFiles(node, out) {
         if (!node) return out;
         (node.files || []).forEach(function (f) { out.push(f); });
-        (node.folders || []).forEach(function (sub) { collectFiles(sub, out); });
+        (node.folders || []).forEach(function (child) { collectFiles(child, out); });
         return out;
       }
-      function syncAgendaFromDrive() {
-        if (!el.agendaChip) return;
-        const docUrl = safeUrl(cfg.prokerDocUrl) || (cfg.prokerDocId ? ('https://docs.google.com/document/d/' + encodeURIComponent(cfg.prokerDocId) + '/edit?usp=drivesdk') : '');
-        if (docUrl) el.agendaChip.href = docUrl;
-        const all = state.root ? collectFiles(state.root, []) : [];
-        const proker = all.find(function (f) { return /proker\s*2027/i.test(f.name || ''); });
-        if (proker && proker.description) {
-          const line = String(proker.description).split(/\r?\n/).map(function (s) { return s.trim(); }).find(Boolean);
-          if (line) el.agendaChip.textContent = 'Agenda 2027: ' + line.slice(0, 56);
+
+      function getFolderVisual(name, idx) {
+        const lower = String(name || '').toLowerCase();
+        if (/daftar\s*hadir|absen|peserta/.test(lower)) {
+          return {
+            tone: 'tone-emerald',
+            svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>'
+          };
         }
+        if (/dokumentasi|foto|galeri|video|kegiatan/.test(lower)) {
+          return {
+            tone: 'tone-rose',
+            svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>'
+          };
+        }
+        if (/proker|program\s*kerja|agenda|jadwal/.test(lower)) {
+          return {
+            tone: 'tone-gold',
+            svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>'
+          };
+        }
+        if (/sk|surat|undangan|pengurus|administrasi/.test(lower)) {
+          return {
+            tone: 'tone-indigo',
+            svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>'
+          };
+        }
+        const tones = ['', 'tone-cyan', 'tone-gold', 'tone-emerald', 'tone-indigo', 'tone-rose'];
+        return {
+          tone: tones[idx % tones.length],
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>'
+        };
       }
 
-      function getFolderSvgBadge(folderName, idx) {
-        const n = String(folderName || '').toLowerCase();
-        const tones = ['tone-emerald', 'tone-gold', 'tone-indigo', 'tone-rose', 'tone-cyan', ''];
-        const fallbackTone = tones[(idx || 0) % tones.length];
-        if (/hadir|absen|kehadiran|peserta|anggota/.test(n)) {
-          return { tone: 'tone-emerald', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>' };
+      function matchesFilter(file) {
+        if (state.filter === 'all') return true;
+        if (state.filter === 'other') {
+          return ['pdf', 'doc', 'sheet', 'slide'].indexOf(file.category) === -1;
         }
-        if (/modul|ajar|materi|kurikulum|bahan|buku/.test(n)) {
-          return { tone: 'tone-indigo', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' };
-        }
-        if (/undangan|surat|sk|berita|rapat|agenda|program|rk/.test(n)) {
-          return { tone: 'tone-gold', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>' };
-        }
-        if (/foto|dokumentasi|galeri|seminar|gambar|video|sertifikat/.test(n)) {
-          return { tone: 'tone-rose', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg>' };
-        }
-        return { tone: fallbackTone, svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>' };
+        return file.category === state.filter;
+      }
+
+      function matchesSearch(file, q) {
+        if (!q) return true;
+        const hay = [file.name, file.description, file.folderPath, file.extLabel].join(' ').toLowerCase();
+        return hay.indexOf(q) > -1;
       }
 
       function sortFiles(list) {
-        const arr = list.slice();
-        if (state.sort === 'name_asc') arr.sort(function (a, b) { return a.name.localeCompare(b.name, 'id'); });
-        else if (state.sort === 'name_desc') arr.sort(function (a, b) { return b.name.localeCompare(a.name, 'id'); });
-        else if (state.sort === 'size_desc') arr.sort(function (a, b) { return (b.sizeBytes || 0) - (a.sizeBytes || 0); });
-        else arr.sort(function (a, b) { return (b.updatedMs || 0) - (a.updatedMs || 0); });
-        return arr;
+        return list.slice().sort(function (a, b) {
+          if (state.sort === 'name_asc') return String(a.name || '').localeCompare(String(b.name || ''), 'id');
+          if (state.sort === 'name_desc') return String(b.name || '').localeCompare(String(a.name || ''), 'id');
+          if (state.sort === 'size_desc') return (b.sizeBytes || 0) - (a.sizeBytes || 0);
+          return (b.updatedMs || 0) - (a.updatedMs || 0);
+        });
       }
 
-      function renderFileCard(f) {
-        const dl = safeUrl(f.downloadUrl || f.openUrl);
-        const open = safeUrl(f.openUrl || f.downloadUrl);
-        const preview = safeUrl(f.previewUrl);
-        return '<article class="file-card" data-cat="' + esc(f.category || 'other') + '">' +
-          '<div class="file-card-body"><span class="file-ext">' + esc(f.extLabel || 'FILE') + '</span>' +
-          '<div><div class="file-title">' + esc(f.name) + '</div>' +
-          '<div class="file-meta">' + esc(f.sizeText) + ' • ' + esc(f.updatedText) + '</div></div></div>' +
+      function renderBreadcrumb(folder) {
+        const trail = [];
+        let cur = folder;
+        while (cur) {
+          trail.unshift(cur);
+          cur = cur.parentId ? state.folderMap[cur.parentId] : null;
+        }
+        el.breadcrumb.innerHTML = trail.map(function (node, idx) {
+          const isLast = idx === trail.length - 1;
+          const label = idx === 0 ? 'Beranda' : node.name;
+          return (idx > 0 ? '<span style="color:var(--text-muted);">/</span>' : '') +
+            '<button type="button" class="crumb-btn' + (isLast ? ' current' : '') + '" data-folder="' + esc(node.id) + '">' + esc(label) + '</button>';
+        }).join('');
+      }
+
+      function renderFileCard(file, showPath) {
+        const cat = esc(file.category || 'other');
+        const dlUrl = safeUrl(file.downloadUrl || file.openUrl);
+        const openUrl = safeUrl(file.openUrl || file.downloadUrl);
+        const metaParts = [file.sizeText || '—', file.updatedText || '—'];
+        if (showPath && file.folderPath) metaParts.push(file.folderPath);
+
+        return '<article class="file-card" data-cat="' + cat + '">' +
+          '<div class="file-card-body">' +
+            '<span class="file-ext">' + esc(file.extLabel || 'FILE') + '</span>' +
+            '<div style="min-width:0;flex:1;">' +
+              '<div class="file-title">' + esc(file.name) + '</div>' +
+              '<div class="file-meta">' + esc(metaParts.join(' • ')) + '</div>' +
+              (file.description ? '<div class="file-meta" style="margin-top:4px;">' + esc(file.description) + '</div>' : '') +
+            '</div>' +
+          '</div>' +
           '<div class="file-actions">' +
-          (preview ? '<button type="button" class="btn btn-secondary" data-preview="' + esc(f.id) + '">Pratinjau</button>' : '') +
-          (dl ? '<a class="btn btn-primary" href="' + esc(dl) + '" target="_blank" rel="noopener noreferrer">Download</a>' : '') +
-          (open ? '<button type="button" class="btn btn-secondary" data-copy="' + esc(open) + '">Salin</button>' : '') +
-          '</div></article>';
+            (dlUrl ? '<a class="btn btn-primary" href="' + esc(dlUrl) + '" target="_blank" rel="noopener noreferrer">Download</a>' : '') +
+            '<button type="button" class="btn btn-secondary" data-preview="' + esc(file.id) + '">Pratinjau</button>' +
+            (openUrl ? '<button type="button" class="btn btn-secondary" data-copy="' + esc(openUrl) + '">Salin</button>' : '') +
+          '</div>' +
+        '</article>';
       }
 
       function render() {
         if (!state.root) return;
-        const entry = state.folderMap[state.currentFolderId] || state.folderMap[state.root.id];
-        const node = entry.node;
-        el.breadcrumb.innerHTML = entry.trail.map(function (t, i) {
-          const lbl = i === 0 ? 'Beranda' : t.name;
-          return (i ? ' / ' : '') + (i === entry.trail.length - 1
-            ? '<span class="crumb-btn current">' + esc(lbl) + '</span>'
-            : '<button type="button" class="crumb-btn" data-folder="' + esc(t.id) + '">' + esc(lbl) + '</button>');
-        }).join('');
-
+        const current = state.folderMap[state.currentFolderId] || state.root;
         const q = state.search.trim().toLowerCase();
-        const isGlobal = Boolean(q) || state.filter !== 'all';
-        const viewClass = state.view === 'list' ? 'files-list' : 'files-grid';
-        let html = '';
+        const isSearching = Boolean(q || state.filter !== 'all');
+        const isRoot = current.id === state.root.id;
 
-        if (isGlobal) {
-          const files = sortFiles(collectFiles(node, []).filter(function (f) {
-            if (state.filter === 'other' && ['pdf', 'doc', 'sheet', 'slide'].indexOf(f.category) > -1) return false;
-            if (state.filter !== 'all' && state.filter !== 'other' && f.category !== state.filter) return false;
-            return !q || f.name.toLowerCase().indexOf(q) > -1 || (f.folderPath || '').toLowerCase().indexOf(q) > -1;
+        renderBreadcrumb(current);
+
+        let html = '';
+        if (isSearching) {
+          const allFiles = collectFiles(current, []);
+          const matched = sortFiles(allFiles.filter(function (f) {
+            return matchesFilter(f) && matchesSearch(f, q);
           }));
-          el.meta.textContent = files.length + ' file ditemukan';
-          if (files.length) html = '<div class="' + viewClass + '">' + files.map(renderFileCard).join('') + '</div>';
+          el.meta.textContent = matched.length + ' dokumen ditemukan';
+          if (!matched.length) {
+            html = '<div class="state-card">Tidak ada dokumen yang cocok dengan pencarian atau filter.</div>';
+          } else {
+            html = '<div class="section-title">Hasil Pencarian</div>' +
+              '<div class="' + (state.view === 'list' ? 'files-list' : 'files-grid') + '">' +
+              matched.map(function (f) { return renderFileCard(f, true); }).join('') +
+              '</div>';
+          }
         } else {
-          el.meta.textContent = (node.folders || []).length + ' folder, ' + (node.files || []).length + ' file';
-          if (node.folders && node.folders.length) {
-            html += '<h2 class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Folder / Kategori</h2><div class="folders-grid">' + node.folders.map(function (sub, idx) {
-              const badge = getFolderSvgBadge(sub.name, idx);
-              return '<button type="button" class="folder-card" data-folder="' + esc(sub.id) + '">' +
-                '<span class="folder-icon-wrap ' + badge.tone + '">' + badge.svg + '</span>' +
-                '<div class="folder-meta"><div class="folder-name">' + esc(sub.name) + '</div>' +
-                '<div class="folder-count">' + (sub.totalFiles || 0) + ' file</div></div></button>';
-            }).join('') + '</div>';
+          const folders = current.folders || [];
+          const files = sortFiles(current.files || []);
+          el.meta.textContent = folders.length + ' folder, ' + files.length + ' file';
+
+          if (folders.length) {
+            html += '<div class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Folder / Kategori</div>' +
+              '<div class="folders-grid">' +
+              folders.map(function (fld, idx) {
+                const vis = getFolderVisual(fld.name, idx);
+                return '<button type="button" class="folder-card" data-folder="' + esc(fld.id) + '">' +
+                  '<span class="folder-icon-wrap ' + vis.tone + '">' + vis.svg + '</span>' +
+                  '<span class="folder-meta">' +
+                    '<div class="folder-name" title="' + esc(fld.name) + '">' + esc(fld.name) + '</div>' +
+                    '<div class="folder-count">' + esc(fld.totalFiles || 0) + ' file</div>' +
+                  '</span>' +
+                '</button>';
+              }).join('') +
+              '</div>';
           }
-          if (node.files && node.files.length) {
-            html += '<h2 class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Daftar Dokumen</h2><div class="' + viewClass + '">' + sortFiles(node.files).map(renderFileCard).join('') + '</div>';
-          }
-          if (node.id === state.root.id) {
-            const recentFiles = collectFiles(state.root, []).sort(function (a, b) { return (b.updatedMs || 0) - (a.updatedMs || 0); }).slice(0, 6);
-            if (recentFiles.length) {
-              html += '<h2 class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Baru Diupload</h2><div class="' + viewClass + '">' + recentFiles.map(renderFileCard).join('') + '</div>';
+
+          if (files.length) {
+            html += '<div class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Dokumen</div>' +
+              '<div class="' + (state.view === 'list' ? 'files-list' : 'files-grid') + '">' +
+              files.map(function (f) { return renderFileCard(f, false); }).join('') +
+              '</div>';
+          } else if (isRoot) {
+            const recent = sortFiles(collectFiles(state.root, [])).slice(0, 8);
+            if (recent.length) {
+              html += '<div class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Baru Diupload</div>' +
+                '<div class="' + (state.view === 'list' ? 'files-list' : 'files-grid') + '">' +
+                recent.map(function (f) { return renderFileCard(f, true); }).join('') +
+                '</div>';
             }
           }
+
+          if (!folders.length && !files.length && !html) {
+            html = '<div class="state-card">Folder ini belum memiliki dokumen.</div>';
+          }
         }
-        el.content.innerHTML = html || '<div class="state-card">Tidak ada folder atau dokumen yang cocok.</div>';
+
+        el.content.innerHTML = html;
       }
 
       function handleData(res) {
-        if (!res || !res.ok) {
-          el.content.innerHTML = '<div class="state-card error">' + esc((res && res.error) || 'Gagal memuat data Google Drive.') + '</div>';
+        el.btnSync.disabled = false;
+        el.btnSync.textContent = 'Perbarui';
+        if (!res || !res.ok || !res.root) {
+          handleError(new Error((res && res.error) || 'Data Google Drive tidak valid.'));
           return;
         }
-        applyBranding(res);
         state.root = res.root;
         state.folderMap = {};
         state.fileMap = {};
-        indexTree(state.root, []);
-        state.currentFolderId = (cfg.initialFolderId && state.folderMap[cfg.initialFolderId]) ? cfg.initialFolderId : state.root.id;
-        el.statFolders.textContent = (res.stats && res.stats.totalFolders) || 0;
-        el.statFiles.textContent = (res.stats && res.stats.totalFiles) || 0;
-        el.statSync.textContent = res.syncedAt || '-';
-        if (res.rootDriveUrl && cfg.showDriveLink !== false) {
-          el.driveBtn.href = safeUrl(res.rootDriveUrl);
-          el.driveBtn.style.display = 'inline-flex';
+        indexTree(res.root, null);
+
+        if (cfg.initialFolderId && state.folderMap[cfg.initialFolderId]) {
+          state.currentFolderId = cfg.initialFolderId;
+        } else if (!state.currentFolderId || !state.folderMap[state.currentFolderId]) {
+          state.currentFolderId = res.root.id;
         }
+
+        if (el.statFolders) el.statFolders.textContent = (res.stats && res.stats.totalFolders != null) ? res.stats.totalFolders : '-';
+        if (el.statFiles) el.statFiles.textContent = (res.stats && res.stats.totalFiles != null) ? res.stats.totalFiles : '-';
+        if (el.statSync) el.statSync.textContent = res.syncedAt || 'Baru saja';
+
+        applyBranding(res);
         syncAgendaFromDrive();
         render();
       }
 
+      function handleError(err) {
+        el.btnSync.disabled = false;
+        el.btnSync.textContent = 'Perbarui';
+        if (el.statSync) el.statSync.textContent = 'Gagal';
+        el.content.innerHTML = '<div class="state-card error"><strong>Gagal memuat data:</strong> ' +
+          esc((err && err.message) || String(err || 'Terjadi kesalahan')) + '</div>';
+      }
+
       function load(refresh) {
-        el.content.innerHTML = '<div class="state-card">Memuat data Google Drive...</div>';
-        let settled = false;
-        const timer = setTimeout(function () {
-          if (settled) return;
-          settled = true;
-          handleData({ ok: false, error: 'Waktu habis saat memuat data dari Google Drive. Periksa izin folder Drive & Deploy Apps Script.' });
-        }, 20000);
-        const done = function (res) {
-          if (settled) return;
-          settled = true;
-          clearTimeout(timer);
-          handleData(res);
-        };
-        if (typeof google !== 'undefined' && google.script && google.script.run) {
-          google.script.run
-            .withSuccessHandler(done)
-            .withFailureHandler(function (err) { done({ ok: false, error: (err && err.message) || String(err) }); })
+        el.btnSync.disabled = true;
+        el.btnSync.textContent = 'Memuat...';
+        if (!state.root) {
+          el.content.innerHTML = '<div class="state-card">Memuat data Google Drive...</div>';
+        }
+        if (window.google && window.google.script && window.google.script.run) {
+          window.google.script.run
+            .withSuccessHandler(handleData)
+            .withFailureHandler(handleError)
             .getPortalData(Boolean(refresh));
           return;
         }
-        const apiUrl = safeUrl(cfg.apiUrl);
-        if (!apiUrl) { done({ ok: false, error: 'URL Web App Apps Script belum dikonfigurasi.' }); return; }
-        const sep = apiUrl.indexOf('?') > -1 ? '&' : '?';
-        fetch(apiUrl + sep + 'format=json' + (refresh ? '&refresh=1' : ''))
-          .then(function (r) { return r.text(); })
-          .then(function (txt) {
-            if (/^\s*</.test(txt)) throw new Error('Respons berupa halaman login HTML (cek izin akses Web App).');
-            return JSON.parse(txt);
-          })
-          .then(done)
-          .catch(function (err) { done({ ok: false, error: (err && err.message) || 'Gagal terhubung ke API.' }); });
+        if (cfg.apiUrl) {
+          const sep = cfg.apiUrl.indexOf('?') > -1 ? '&' : '?';
+          const url = cfg.apiUrl + sep + 'format=json' + (refresh ? '&refresh=1' : '');
+          fetch(url)
+            .then(function (r) { return r.json(); })
+            .then(handleData)
+            .catch(handleError);
+          return;
+        }
+        handleError(new Error('Sumber API Google Apps Script belum dikonfigurasi.'));
       }
 
-      el.btnSync.addEventListener('click', function () { load(true); });
-      el.search.addEventListener('input', function () { state.search = el.search.value; render(); });
-      el.sort.addEventListener('change', function () { state.sort = el.sort.value; render(); });
-      el.viewToggle.addEventListener('click', function (e) {
-        const b = e.target.closest('.view-btn'); if (!b) return;
-        state.view = b.getAttribute('data-view');
-        el.viewToggle.querySelectorAll('.view-btn').forEach(function (x) { x.classList.toggle('active', x === b); });
+      el.search.addEventListener('input', function () {
+        state.search = el.search.value;
         render();
       });
+
+      el.sort.addEventListener('change', function () {
+        state.sort = el.sort.value;
+        render();
+      });
+
       el.chips.addEventListener('click', function (e) {
-        const c = e.target.closest('.chip'); if (!c) return;
-        state.filter = c.getAttribute('data-filter');
-        el.chips.querySelectorAll('.chip').forEach(function (x) { x.classList.toggle('active', x === c); });
+        const chip = e.target.closest('[data-filter]');
+        if (!chip) return;
+        state.filter = chip.getAttribute('data-filter') || 'all';
+        el.chips.querySelectorAll('.chip').forEach(function (c) {
+          c.classList.toggle('active', c === chip);
+        });
         render();
       });
-      el.breadcrumb.addEventListener('click', function (e) {
-        const b = e.target.closest('[data-folder]'); if (b) { state.currentFolderId = b.getAttribute('data-folder'); render(); }
+
+      el.viewToggle.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-view]');
+        if (!btn) return;
+        state.view = btn.getAttribute('data-view') || 'grid';
+        el.viewToggle.querySelectorAll('.view-btn').forEach(function (b) {
+          b.classList.toggle('active', b === btn);
+        });
+        render();
       });
+
+      el.btnSync.addEventListener('click', function () {
+        load(true);
+      });
+
+      el.breadcrumb.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-folder]');
+        if (!btn) return;
+        const fid = btn.getAttribute('data-folder');
+        if (fid && state.folderMap[fid]) {
+          state.currentFolderId = fid;
+          render();
+        }
+      });
+
       el.content.addEventListener('click', function (e) {
         const folderBtn = e.target.closest('[data-folder]');
-        if (folderBtn) { state.currentFolderId = folderBtn.getAttribute('data-folder'); render(); return; }
+        if (folderBtn) {
+          const fid = folderBtn.getAttribute('data-folder');
+          if (fid && state.folderMap[fid]) {
+            state.currentFolderId = fid;
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+          return;
+        }
         const copyBtn = e.target.closest('[data-copy]');
-        if (copyBtn) { copyText(copyBtn.getAttribute('data-copy')); return; }
+        if (copyBtn) {
+          copyText(copyBtn.getAttribute('data-copy'));
+          return;
+        }
         const previewBtn = e.target.closest('[data-preview]');
         if (previewBtn) {
           const file = state.fileMap[previewBtn.getAttribute('data-preview')]; if (!file) return;
           el.modalTitle.textContent = file.name;
+          const dlUrl = safeUrl(file.downloadUrl || file.openUrl);
+          if (el.modalDownload) {
+            el.modalDownload.href = dlUrl || '#';
+            el.modalDownload.style.display = dlUrl ? 'inline-flex' : 'none';
+          }
           el.modalOpen.href = safeUrl(file.openUrl || file.downloadUrl);
+          if (el.modalLoading) el.modalLoading.classList.remove('hidden');
           el.modalFrame.src = safeUrl(file.previewUrl || file.openUrl);
           el.modal.classList.add('open');
+          document.body.classList.add('modal-open');
         }
       });
-      el.modalClose.addEventListener('click', function () { el.modal.classList.remove('open'); el.modalFrame.src = ''; });
-      el.modal.addEventListener('click', function (e) { if (e.target === el.modal) { el.modal.classList.remove('open'); el.modalFrame.src = ''; } });
+      function closeModal() {
+        el.modal.classList.remove('open');
+        document.body.classList.remove('modal-open');
+        el.modalFrame.src = '';
+        if (el.modalLoading) el.modalLoading.classList.add('hidden');
+      }
+      el.modalFrame.addEventListener('load', function () {
+        if (el.modalLoading && el.modal.classList.contains('open')) el.modalLoading.classList.add('hidden');
+      });
+      el.modalClose.addEventListener('click', closeModal);
+      el.modal.addEventListener('click', function (e) { if (e.target === el.modal) closeModal(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && el.modal.classList.contains('open')) closeModal();
+      });
       el.themeToggle.addEventListener('click', function () {
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
         document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
